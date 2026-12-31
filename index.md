@@ -1,3 +1,7 @@
+---
+title: YMonoFin
+---
+
 # YMonoFin
 
 > **One-person finance studio, engineered with code.**
@@ -8,7 +12,7 @@ YMonoFin 是一家一人公司（OPC）的公开记录：每天记录市场观�
 
 ## 每日动态
 
-- [2026-12-31 · YMonoFin Day 0：一个人，也能把金融做成系统](posts/2026-12-31-ymonofin-day-0.md)
+- [2026-12-31 · YMonoFin Day 0：一个人，也能把金融做成系统](posts/2026-12-31-ymonofin-day-0.html)
 
 ## 固定栏目
 

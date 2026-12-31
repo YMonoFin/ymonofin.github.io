@@ -1,3 +1,8 @@
+---
+title: YMonoFin Day 0：一个人，也能把金融做成系统
+date: 2026-12-31
+---
+
 # YMonoFin Day 0：一个人，也能把金融做成系统
 
 **2026-12-31 · YMonoFin 启程记录**
