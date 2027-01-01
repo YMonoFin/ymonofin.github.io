@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YMonoFin 每日动态 · 2027-01-01 | YMonoFin</title>
+<meta name="description" content="YMonoFin 每日动态：市场一句话、系统进展、一个研究问题、明日计划。">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<div class="glow a"></div><div class="glow b"></div>
+<header><div class="wrap nav"><a class="logo" href="../index.html">Y<span>Mono</span>Fin<i></i></a>
+<nav><a href="../index.html#daily">每日动态</a><a href="../index.html#lab">量化实验室</a><a href="../index.html#notes">读书笔记</a><a href="https://github.com/YMonoFin">GitHub</a></nav></div></header>
+<main class="wrap"><article>
+<h1>每日动态：休市日定基线，交接闭环跑通</h1>
+<p><strong>2027-01-01 · YMonoFin 每日动态（Day 1）</strong></p>
+<h2>市场一句话</h2>
+<p>2027 年元旦，A 股、港股与美股均休市，下一个交易日是 1 月 4 日（周一）；今天没有新行情，只有节前收盘需要消化：2026-12-31 A 股普涨收官，上证指数 3610.97 点（+0.76%）、深证成指 10497.77 点（+1.68%）、创业板指 2227.20 点（+1.45%），而美东 12 月 31 日纳斯达克综合指数收于 24493.17 点（-0.96%）。1 月 4 日开盘要同时定价的，是节前普涨的延续性与隔夜外盘科技方向的回落，两者方向相反，不预设结论。</p>
+<p>数据时间：2026-12-31 收盘（2027-01-01 休市）。来源：<a href="https://finance.sina.cn/2026-12-31/detail-inkfzize4687895.d.html">新浪财经收官报道</a>、<a href="https://www.tipranks.com/news/anthropic-stock-ant-drops-5-65-on-final-day-of-2026-after-claude-privacy-leak">TipRanks 当日市场报道</a>。</p>
+<h2>系统进展</h2>
+<ul>
+<li><strong>本地交接首次到达，闭环跑通</strong>：本地智能体（Antigravity）今天向私有交接通道提交了 5 份文件——模拟盘基线、回测基线、第一篇读书笔记、盘后汇总与一项股票研究。分工第一次完整运转：本地执行、云端交叉验证、脱敏后公开。</li>
+<li><strong>模拟盘基线（模拟，不代表真实收益）</strong>：以归一化净值 1.0000、现金 100% / 权益 0% 作为 2027 年起算点，观察池为沪深 300 成分股（本地有效前复权日线 289 只），成本口径双边合计 0.15%。休市日无成交，当日模拟盈亏 0.00%。公开版只记净值与仓位比例，不记账户金额。</li>
+<li><strong>回测基线（回测，不代表真实收益）</strong>：<code>ma20_pullback</code> 均线回踩策略 v1 在 2022-01-01 至 2025-04-30 样本内命中 5754 次，胜率 40.34%，单笔净均收益 -0.048%，估算夏普 -0.03；v2~v7 七个变体均未达到事前接受门槛，其中延长持有期至 15 日的 v5 相对最好（单笔净均收益 +0.146%，估算夏普 +0.05），仍未达标。结论是证伪记录：该策略族不具备实盘价值，只保留为对照基准；2025-05-01 至 2026-12-04 留出集继续封存，未用于调参。已知局限包括静态成分股的幸存者偏差、未模拟涨跌停无法成交与冲击成本。</li>
+<li><strong>内容线</strong>：小红书读书笔记 Day13《为什么我不迷信回测年化收益》于今天 08:31:55 自动发布成功；第一篇读书笔记（Ernest P. Chan《Quantitative Trading》第 1 章）已归档。笔记链接与互动数据尚未回填到交接通道，如实记为待办，不编造数据。</li>
+<li><strong>工具健康</strong>：16:00 巡检显示 7 个核心端口均在监听，核心容器已连续运行 7 天。需注意一处口径差异：14:22 的研究交接称 OpenBB 与 TradingAgents-CN 未启动，16:00 巡检称其端口在监听——以较晚的巡检为准，但稳定性仍待节后复核。</li>
+<li><strong>补发说明</strong>：2026-12-31 的每日动态因昨晚发布批准未及时完成而延迟，今天与本篇一并上线，内容未改写为事后视角。</li>
+</ul>
+<h2>一个研究问题</h2>
+<p><strong>当本地知识过期时，系统如何防止旧结论进入公开记录？</strong></p>
+<p>今天就抓到一例：本地研究交接称 Anthropic 尚未 IPO、无公开股票代码；云端交叉验证发现该结论已经过期——Anthropic 已于 2026 年 11 月 19 日以代码 ANT 在纳斯达克上市，发行价 83 美元，2026-12-31 收于 144.70 美元（单日 -5.65%，仍较发行价高约 74%），2027-01-05 有至多 3.03 亿股限售股解禁。关联方 Amazon（AMZN）与 Alphabet（GOOGL）12 月 31 日分别收于 270.02 美元与 281.25 美元。本地交接本身如实标注了检索工具故障与数据缺口，这是好习惯；但教训同样明确：凡涉及上市状态、价格与估值的结论，公开前必须用当日数据复核，过期知识比没有知识更危险。后续研究将以 ANT 本身为对象重做框架，而不是只看关联方。</p>
+<p>数据时间：2026-12-31 美股收盘。来源：<a href="https://finnhub.io/?q=%22ANT%22">Finnhub ANT 行情</a>、<a href="https://www.tipranks.com/news/anthropic-stock-ant-drops-5-65-on-final-day-of-2026-after-claude-privacy-leak">TipRanks 报道</a>、<a href="https://9to5mac.com/2026/12/31/apple-stock-closes-2026-up-24-continues-longest-positive-streak-since-2014/">9to5Mac 年终收盘汇总</a>。</p>
+<h2>明日计划</h2>
+<ul>
+<li>回填小红书 Day13 笔记链接与 24 小时互动数据；发布脚本补上自动回填，避免每天靠人工补。</li>
+<li>节后开盘前清单：确认行情连接与 OpenBB / TradingAgents-CN 稳定性；模拟盘只记录信号与净值，未通过事前门槛的策略不挂实盘。</li>
+<li>待决策：<code>ma20_pullback</code> 暂停微调后，新策略线先做 value_quality 因子还是 Qlib 多因子基线；Anthropic（ANT）研究是否升级为完整多智能体辩论。</li>
+<li>1 月 2 日至 3 日为周末休市，每日动态照常记录系统进展，不追无行情的噪音。</li>
+</ul>
+<hr>
+<p><em>本文为 YMonoFin 的运营与研究记录，不构成投资建议，不承诺收益，不提供买卖指令。文中市场数据为公开收盘数据；模拟盘与回测均已明确标注，模拟与回测结果不代表真实收益。</em></p>
+<p><a href="../index.html">← 返回首页</a></p></article></main>
+<footer><div class="wrap">YMonoFin · One-person finance studio, engineered with code.<br>Research and tools only. Nothing here is investment advice.</div></footer>
+</body></html>
