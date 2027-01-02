@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梳理 GitHub 回测工具与算法：本地复现 12 股 × 9 策略工作台 | YMonoFin</title>
+<meta name="description" content="梳理 GitHub 上值得借鉴的量化回测开源项目，并在本地复现 12 只材料股 × 9 种经典策略的交互式回放工作台。">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<div class="glow a"></div><div class="glow b"></div>
+<header><div class="wrap nav"><a class="logo" href="../index.html">Y<span>Mono</span>Fin<i></i></a>
+<nav><a href="../index.html#daily">每日动态</a><a href="../index.html#lab">量化实验室</a><a href="../lab/index.html" style="color:var(--lime)">回测工作台</a><a href="../index.html#notes">读书笔记</a><a href="https://github.com/YMonoFin">GitHub</a></nav></div></header>
+<main class="wrap"><article>
+<h1>梳理 GitHub 回测工具与算法：本地复现 12 股 × 9 策略工作台</h1>
+<p><strong>2027-01-02 · YMonoFin 研究与系统记录（Day 2）</strong></p>
+
+<h2>今天做了什么</h2>
+<p>今天围绕“材料科学精选 12 股”的 5 年回测与交叉验证，集中梳理了一批 GitHub 上高星且可直接借鉴的开源量化回测项目，提炼了它们最实用的可视化与验证思路，并<strong>全部在本地复现并部署到了 <a href="../lab/index.html">YMonoFin 回测工作台（/lab/）</a></strong>。</p>
+
+<h2>GitHub 上真正有用的开源项目（按价值筛选）</h2>
+<ul>
+<li><strong><a href="https://github.com/kernc/backtesting.py">kernc/backtesting.py</a>（9,599★）</strong>：最经典的轻量级 Python 回测框架。<em>有用点</em>：单文件交互 HTML 报告、清晰的水下回撤（Drawdown）视图与止损/止盈口径。<strong>本地已复现</strong>：工作台资金曲线下方新增了同步联动的水下回撤曲线。</li>
+<li><strong><a href="https://github.com/ranaroussi/quantstats">ranaroussi/quantstats</a></strong>：机构级绩效报告（tear sheet）。<em>有用点</em>：月度收益热力矩阵，一眼看出策略在哪些年份/月份赚钱或回撤。<strong>本地已复现</strong>：工作台新增按“年份 × 1~12 月 + 全年”着色的月度收益热力表。</li>
+<li><strong><a href="https://github.com/polakowo/vectorbt">polakowo/vectorbt</a></strong> 与 <strong><a href="https://github.com/marketcalls/vectorbt-backtesting-skills">marketcalls/vectorbt-backtesting-skills</a>（248★）</strong>：向量化多参数/多策略矩阵对比与现成模板。<em>有用点</em>：把全池股票 × 策略铺成一张总览热力表，避免只盯单只票。<strong>本地已复现</strong>：工作台新增“12 股 × 9 策略”可点击全览矩阵。</li>
+<li><strong><a href="https://github.com/WAYLON/ashare-quant-strategies">WAYLON/ashare-quant-strategies</a>（620★）</strong>：A 股量化策略语料库（119 篇 Python 策略文章）。<em>有用点</em>：最贴合 A 股市场规则与题材轮动，适合后续持续筛选新因子。</li>
+<li><strong><a href="https://github.com/ruuOnChain/101-Quant-Strategies">ruuOnChain/101-Quant-Strategies</a>（82★）</strong>：101 个开源策略 + 安慰剂检验（Placebo Test）。<em>有用点</em>：用随机/基线对照防过拟合，与我们今天跑的“样本内 vs 样本外留出集”验证思路高度一致。</li>
+<li><strong><a href="https://github.com/skydownacai/Quant-Strategy">skydownacai/Quant-Strategy</a>（46★）</strong>：包含 HMM 市场状态识别。<em>有用点</em>：启发我们在“趋势市用突破、震荡市用均值回归”。<strong>本地已简化复现</strong>：新增了 <code>Adaptive</code> 市场状态自适应策略。</li>
+</ul>
+
+<h2>为什么暂时没换 TradingView Lightweight Charts？</h2>
+<p>评估后认为当前 12 股 × 5 年日线（单只约 1,200 根 K 线）远未触及图表库性能瓶颈，ECharts 5.5 关闭补间动画（<code>animation: false</code>）后已经毫秒级响应、B/S 标记零滞后；而 <code>Lightweight Charts</code> 原生不含富气泡标记、滑块缩放与多图联动 tooltip，强行替换反而增加维护成本。等后续扩展到全 A 或分钟线时，再优先改为 <code>data/{code}.json</code> 懒加载。</p>
+
+<h2>本地复现成果（已上线）</h2>
+<ul>
+<li><strong>在线体验</strong>：<a href="../lab/index.html">打开回测与回放工作台（/lab/）</a>（纯静态单文件，约 540 KB）。</li>
+<li><strong>覆盖标的</strong>：12 只材料科学精选股票（江西铜业、宁波韵升、钢研纳克、北方稀土、隆达股份、中际旭创、西部材料、抚顺特钢、安泰科技、并行科技、华谊集团、金发科技），本地前复权日线。</li>
+<li><strong>覆盖策略（9 套）</strong>：Donchian 20/10、RSI(14)、MA20/MA60、MA20 Pullback、BOLL(20, 2σ)、MACD(12/26/9)、KDJ(9,3,3)、Adaptive（趋势/震荡自适应）、Buy &amp; Hold 基准。</li>
+<li><strong>交互特性</strong>：零延迟自动时间回放、K 线内 B/S 贴点弹窗（自动关闭 / 点击复现）、<code>2025-05-01</code> 样本外切分线、水下回撤曲线、月度收益热力矩阵、12×9 可点击排行矩阵。</li>
+</ul>
+
+<h2>今天最关键的一个认知</h2>
+<p>对 12 只股票跑了样本内外切分、年度滚动 Walk-Forward 和参数 ±20% 扰动测试后发现：<strong>按样本内夏普挑出的“每只股票最优策略”，在样本外仍排第 1 的只有 3/11 只</strong>（均值夏普从 <code>0.46</code> 掉到 <code>-0.03</code>）。同时在金发科技上可以看到，Donchian 20/10 的全部超额收益几乎都来自 <code>2025-07-08 ~ 2025-10-14</code> 那一笔 <code>+85.00%</code> 的主升浪——这就是趋势跟踪“低胜率 + 高盈亏比”的真实面貌。</p>
+
+<hr>
+<p><em>本文为 YMonoFin 的开源工具梳理与本地研究记录，不构成投资建议，不承诺收益，不提供买卖指令。文中回测结果均为历史数据模拟/回测，不代表真实收益。</em></p>
+<p><a href="../lab/index.html">→ 前往回测工作台体验</a>　·　<a href="../index.html">← 返回首页</a></p></article></main>
+<footer><div class="wrap">YMonoFin · One-person finance studio, engineered with code.<br>Research and tools only. Nothing here is investment advice.</div></footer>
+</body></html>
